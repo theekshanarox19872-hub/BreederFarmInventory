@@ -1,0 +1,1 @@
+// Stock entry form component

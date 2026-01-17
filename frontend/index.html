@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="description" content="Modern Breeder Farm Inventory Management System - Track stock, manage transactions, and approve requests with ease." />
+    <meta name="keywords" content="inventory, farm, breeder, stock management, agriculture" />
+    <meta name="author" content="Breeder Farm Inventory System" />
+    
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0ea5e9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1f2937" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Breeder Farm Inventory System" />
+    <meta property="og:description" content="Modern inventory management for breeder farms" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Breeder Farm Inventory System" />
+    <meta property="twitter:description" content="Modern inventory management for breeder farms" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Prevent FOUC (Flash of Unstyled Content) -->
+    <style>
+      /* Prevent flash of unstyled content */
+      html {
+        visibility: hidden;
+        opacity: 0;
+      }
+      html.loaded {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity 0.3s ease-in;
+      }
+      
+      /* Loading spinner */
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      
+      #initial-loader.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      .loader-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Dark mode base styles */
+      .dark {
+        color-scheme: dark;
+      }
+      
+      /* Smooth scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Focus visible for accessibility */
+      *:focus-visible {
+        outline: 2px solid #0ea5e9;
+        outline-offset: 2px;
+      }
+    </style>
+    
+    <title>Farm Inventory System | Modern Inventory Management</title>
+  </head>
+  <body>
+    <!-- Initial Loader -->
+    <div id="initial-loader">
+      <div class="loader-spinner"></div>
+    </div>
+    
+    <!-- React Root -->
+    <div id="root"></div>
+    
+    <!-- Main Script -->
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Remove loader and show content when React loads -->
+    <script>
+      // Remove loader when DOM is ready
+      document.addEventListener('DOMContentLoaded', function() {
+        // Mark HTML as loaded
+        document.documentElement.classList.add('loaded');
+        
+        // Remove loader after React mounts
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const loader = document.getElementById('initial-loader');
+            if (loader) {
+              loader.classList.add('hidden');
+              setTimeout(function() {
+                loader.remove();
+              }, 500);
+            }
+          }, 300);
+        });
+      });
+      
+      // Check for saved dark mode preference
+      (function() {
+        try {
+          const saved = localStorage.getItem('darkMode');
+          if (saved === 'true') {
+            document.documentElement.classList.add('dark');
+          } else if (saved === 'false') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            // Use system preference if no saved preference
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (prefersDark) {
+              document.documentElement.classList.add('dark');
+            }
+          }
+        } catch (e) {
+          console.warn('Could not load dark mode preference:', e);
+        }
+      })();
+      
+      // Listen for system theme changes
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('darkMode')) {
+          if (e.matches) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        }
+      });
+    </script>
+    
+    <!-- Service Worker Registration (for PWA - optional) -->
+    <script>
+      // Register service worker for PWA capabilities (optional)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          // Uncomment when you have a service worker file
+          // navigator.serviceWorker.register('/sw.js')
+          //   .then(function(registration) {
+          //     console.log('ServiceWorker registration successful');
+          //   })
+          //   .catch(function(err) {
+          //     console.log('ServiceWorker registration failed');
+          //   });
+        });
+      }
+    </script>
+  </body>
+</html>

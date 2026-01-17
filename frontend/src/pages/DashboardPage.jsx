@@ -1,0 +1,1 @@
+// Dashboard page integrating modern components
